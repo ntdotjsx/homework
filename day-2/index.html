@@ -1,102 +1,184 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="th" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>สมัครสมาชิก — EasyTip (Day 2)</title>
+  <title>สมัครสมาชิก | NT DOTJSX Shop (Day 2)</title>
 
-  <!-- Google Fonts: Noto Sans Thai + Inter -->
+  <!-- Google Fonts: IBM Plex Sans Thai + Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,500;0,600;0,700;0,800;1,700;1,800&display=swap"
     rel="stylesheet"
   />
 
-  <!-- CSS แยกไฟล์ทั้งหมด (ใช้ร่วมกับไฟล์กลาง + ไฟล์เฉพาะหน้านี้) -->
+  <!-- CSS แยกไฟล์ทั้งหมด (ไม่ใช้ Tailwind และไม่มี inline style) -->
   <link rel="stylesheet" href="../css/variables.css" />
   <link rel="stylesheet" href="../css/reset.css" />
   <link rel="stylesheet" href="./css/register.css" />
 </head>
 <body class="register-page">
-  <!-- ปุ่มเล็กๆ สำหรับกลับไปหน้ารวมการบ้านรายวัน -->
-  <nav class="top-nav" aria-label="นำทางกลับหน้ารวมการบ้าน">
-    <a class="back-hub-link" href="../index.html">
-      <svg class="back-hub-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M15 18l-6-6 6-6" />
-      </svg>
-      <span>กลับหน้ารวมการบ้าน</span>
-    </a>
-  </nav>
+  <!-- แถบตกแต่งเฉียงด้านซ้ายสไตล์ EasyDonate -->
+  <div class="side-backdrop" aria-hidden="true">
+    <div class="diagonal-slab">
+      <div class="slab-caption">
+        <span>เวียงจันทน์</span>
+        <span>Vientiane,</span>
+        <span>Laos</span>
+      </div>
+    </div>
+    <div class="diagonal-accent"></div>
+  </div>
 
-  <main class="auth-shell">
-    <section class="auth-card" aria-labelledby="register-heading">
-      <!-- โลโก้และหัวข้อสไตล์ EasyDonate -->
-      <header class="brand-header">
-        <div class="brand-emblem" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" />
+  <!-- แถบปุ่มลอยด้านบน (ซ้าย: โลโก้กลับหน้ารวมการบ้าน / ขวา: ภาษา + โหมดสว่าง-มืด) -->
+  <header class="floating-bar">
+    <a class="brand-pill" href="../index.html" title="กลับหน้ารวมการบ้านรายวัน">
+      <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <path
+          d="M18 3C18.8 11.2 24.8 17.2 33 18C24.8 18.8 18.8 24.8 18 33C17.2 24.8 11.2 18.8 3 18C11.2 17.2 17.2 11.2 18 3Z"
+          fill="#0019FF"
+        />
+        <path
+          d="M18 10.5C18.5 14.4 21.6 17.5 25.5 18C21.6 18.5 18.5 21.6 18 25.5C17.5 21.6 14.4 18.5 10.5 18C14.4 17.5 17.5 14.4 18 10.5Z"
+          fill="#FFFFFF"
+        />
+      </svg>
+      <span class="brand-wordmark">
+        <span class="brand-word-top">NT</span>
+        <span class="brand-word-bottom">DOTJSX</span>
+      </span>
+    </a>
+
+    <div class="utility-pill">
+      <button type="button" class="lang-button" aria-label="ภาษาไทย (TH)" title="ภาษาไทย (TH)">
+        <svg class="flag-th" viewBox="0 0 24 24" aria-hidden="true">
+          <rect width="24" height="4" y="0" fill="#A51931" />
+          <rect width="24" height="4" y="4" fill="#F4F5F8" />
+          <rect width="24" height="8" y="8" fill="#2D2A4A" />
+          <rect width="24" height="4" y="16" fill="#F4F5F8" />
+          <rect width="24" height="4" y="20" fill="#A51931" />
+        </svg>
+      </button>
+
+      <div class="theme-switch" role="group" aria-label="สลับโหมดสี">
+        <button
+          type="button"
+          id="lightModeBtn"
+          class="theme-option is-active"
+          aria-label="โหมดสว่าง"
+          aria-pressed="true"
+        >
+          <svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path stroke-linecap="round" d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
           </svg>
+        </button>
+        <button
+          type="button"
+          id="darkModeBtn"
+          class="theme-option"
+          aria-label="โหมดมืด"
+          aria-pressed="false"
+        >
+          <svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- พื้นที่หลักของหน้าสมัครสมาชิก -->
+  <main class="register-main">
+    <section class="register-column" aria-labelledby="register-heading">
+      <!-- แถบขั้นตอน (Step 1 of 5) -->
+      <div class="step-header">
+        <p class="step-label">ขั้นตอนที่ 1 จาก 5</p>
+        <div class="step-bar" aria-hidden="true">
+          <span class="step-segment step-segment-active"></span>
+          <span class="step-segment"></span>
+          <span class="step-segment"></span>
+          <span class="step-segment"></span>
+          <span class="step-segment"></span>
         </div>
-        <p class="brand-name">EasyTip</p>
-        <h1 id="register-heading" class="auth-heading">สร้างบัญชีใหม่</h1>
-        <p class="auth-subheading">เริ่มต้นรับโดเนทและสนับสนุนครีเอเตอร์ที่คุณชื่นชอบ</p>
-      </header>
+      </div>
+
+      <!-- หัวข้อหลัก -->
+      <div class="heading-block">
+        <h1 id="register-heading" class="page-heading">Create your Account</h1>
+        <p class="page-subheading">เริ่มต้นช้อปและขายออนไลน์ไปกับเรา</p>
+      </div>
 
       <!-- ฟอร์มสมัครสมาชิก -->
       <form id="registerForm" class="register-form">
-        <!-- Input Radio: เลือกประเภทบัญชี -->
+        <!-- Input Radio: คุณกำลังสมัครเป็น (ผู้ซื้อ / ผู้ขาย) -->
         <fieldset class="role-fieldset">
-          <legend class="role-legend">ประเภทบัญชี</legend>
-          <div class="role-selector">
-            <label class="role-option">
+          <legend class="field-label">คุณกำลังสมัครเป็น</legend>
+          <div class="role-grid">
+            <label class="role-choice">
               <input
                 class="role-radio"
                 type="radio"
                 name="accountRole"
-                value="streamer"
+                value="buyer"
                 checked
                 required
               />
-              <span class="role-card">
-                <span class="role-card-header">
-                  <span class="role-title">สตรีมเมอร์</span>
-                  <span class="role-indicator" aria-hidden="true"></span>
-                </span>
-                <span class="role-desc">เปิดหน้ารับโดเนทและตั้งค่าแจ้งเตือน</span>
+              <span class="role-tile">
+                <svg class="role-icon role-icon-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 8h12l-1 12H7L6 8z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 8V6a3 3 0 0 1 6 0v2" />
+                </svg>
+                <span class="role-name">ผู้ซื้อ</span>
+                <span class="role-caption">ช้อปสินค้า ติดตามออเดอร์ และรับโปรโมชันพิเศษ</span>
               </span>
             </label>
 
-            <label class="role-option">
+            <label class="role-choice">
               <input
                 class="role-radio"
                 type="radio"
                 name="accountRole"
-                value="supporter"
+                value="seller"
                 required
               />
-              <span class="role-card">
-                <span class="role-card-header">
-                  <span class="role-title">ผู้สนับสนุน</span>
-                  <span class="role-indicator" aria-hidden="true"></span>
-                </span>
-                <span class="role-desc">ส่งกำลังใจและติดตามประวัติโดเนท</span>
+              <span class="role-tile">
+                <svg class="role-icon role-icon-store" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 9l1.5-5h15L21 9" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12v8h14v-8" />
+                </svg>
+                <span class="role-name">ผู้ขาย</span>
+                <span class="role-caption">เปิดร้านค้าออนไลน์ ลงขายสินค้า และจัดการคำสั่งซื้อ</span>
               </span>
             </label>
           </div>
         </fieldset>
 
+        <!-- ลิงก์หน้าร้าน / ชื่อผู้ใช้ของคุณ -->
+        <div class="field-block">
+          <label class="field-label" for="shopHandle">ลิงก์หน้าร้าน / ชื่อผู้ใช้ของคุณ</label>
+          <div class="pill-input-wrap">
+            <span class="pill-prefix">ntdotjsx.app/</span>
+            <input
+              class="pill-input pill-input-with-prefix"
+              type="text"
+              id="shopHandle"
+              name="shopHandle"
+              placeholder="your-shop"
+              autocomplete="username"
+            />
+          </div>
+        </div>
+
         <!-- ชื่อจริง (fname) และ นามสกุล (lname) -->
-        <div class="name-row">
-          <div class="input-group">
-            <label class="input-label" for="fname">ชื่อจริง</label>
-            <div class="input-box">
-              <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-                <circle cx="12" cy="7" r="4" />
-              </svg>
+        <div class="name-grid">
+          <div class="field-block">
+            <label class="field-label" for="fname">ชื่อจริง</label>
+            <div class="pill-input-wrap">
               <input
-                class="text-field"
+                class="pill-input"
                 type="text"
                 id="fname"
                 name="fname"
@@ -107,15 +189,11 @@
             </div>
           </div>
 
-          <div class="input-group">
-            <label class="input-label" for="lname">นามสกุล</label>
-            <div class="input-box">
-              <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-                <circle cx="12" cy="7" r="4" />
-              </svg>
+          <div class="field-block">
+            <label class="field-label" for="lname">นามสกุล</label>
+            <div class="pill-input-wrap">
               <input
-                class="text-field"
+                class="pill-input"
                 type="text"
                 id="lname"
                 name="lname"
@@ -127,90 +205,84 @@
           </div>
         </div>
 
-        <!-- อีเมล (email) -->
-        <div class="input-group">
-          <label class="input-label" for="email">อีเมล (Email)</label>
-          <div class="input-box">
-            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-              <rect x="3" y="5" width="18" height="14" rx="2" />
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 7l9 6 9-6" />
-            </svg>
-            <input
-              class="text-field"
-              type="email"
-              id="email"
-              name="email"
-              placeholder="name@example.com"
-              autocomplete="email"
-              required
-            />
+        <!-- อีเมล (email) และ รหัสผ่าน (password) -->
+        <div class="account-grid">
+          <div class="field-block">
+            <label class="field-label" for="email">อีเมล (Email)</label>
+            <div class="pill-input-wrap">
+              <input
+                class="pill-input"
+                type="email"
+                id="email"
+                name="email"
+                placeholder="name@example.com"
+                autocomplete="email"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="field-block">
+            <label class="field-label" for="password">รหัสผ่าน (Password)</label>
+            <div class="pill-input-wrap">
+              <input
+                class="pill-input pill-input-password"
+                type="password"
+                id="password"
+                name="password"
+                placeholder="อย่างน้อย 8 ตัวอักษร"
+                minlength="8"
+                autocomplete="new-password"
+                required
+              />
+              <button
+                type="button"
+                id="togglePasswordBtn"
+                class="password-toggle"
+                aria-label="แสดงรหัสผ่าน"
+                aria-pressed="false"
+              >
+                <svg class="eye-icon eye-icon-show" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+                <svg class="eye-icon eye-icon-hide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-6.5 0-10-7-10-7a19.77 19.77 0 0 1 5.06-5.94" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9.9 4.24A10.94 10.94 0 0 1 12 5c6.5 0 10 7 10 7a19.77 19.77 0 0 1-2.16 3.19" />
+                  <line x1="2" y1="2" x2="22" y2="22" stroke-linecap="round" />
+                </svg>
+              </button>
+            </div>
           </div>
         </div>
 
-        <!-- รหัสผ่าน (password) + ปุ่มแสดง/ซ่อน -->
-        <div class="input-group">
-          <label class="input-label" for="password">รหัสผ่าน (Password)</label>
-          <div class="input-box">
-            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-              <rect x="4" y="11" width="16" height="10" rx="2" />
-              <path stroke-linecap="round" stroke-linejoin="round" d="M8 11V7a4 4 0 0 1 8 0v4" />
-            </svg>
-            <input
-              class="text-field text-field-password"
-              type="password"
-              id="password"
-              name="password"
-              placeholder="อย่างน้อย 8 ตัวอักษร"
-              minlength="8"
-              autocomplete="new-password"
-              required
-            />
-            <button
-              type="button"
-              id="togglePasswordBtn"
-              class="password-toggle"
-              aria-label="แสดงรหัสผ่าน"
-              aria-pressed="false"
-            >
-              <svg class="eye-icon eye-icon-show" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z" />
-                <circle cx="12" cy="12" r="3" />
-              </svg>
-              <svg class="eye-icon eye-icon-hide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-6.5 0-10-7-10-7a19.77 19.77 0 0 1 5.06-5.94" />
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9.9 4.24A10.94 10.94 0 0 1 12 5c6.5 0 10 7 10 7a19.77 19.77 0 0 1-2.16 3.19" />
-                <line x1="2" y1="2" x2="22" y2="22" stroke-linecap="round" />
-              </svg>
-            </button>
-          </div>
-        </div>
-
-        <!-- ปุ่มส่งฟอร์ม -->
-        <button type="submit" class="submit-button">สมัครสมาชิก</button>
+        <!-- ปุ่มส่งฟอร์มทรงแคปซูล -->
+        <button type="submit" class="submit-pill">
+          <span>ไปกันต่อ</span>
+          <svg class="submit-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </button>
 
         <!-- กล่องแสดงผลลัพธ์จาก JS หลังกดสมัครสมาชิก -->
         <div id="formResult" class="result-banner" role="status" aria-live="polite" hidden>
-          <p class="result-title">สมัครสมาชิกสำเร็จ (ตัวอย่างผลลัพธ์จาก JS)</p>
+          <p class="result-title">บันทึกข้อมูลเรียบร้อย (ตัวอย่างผลลัพธ์จาก JS)</p>
           <p id="formResultText" class="result-summary"></p>
         </div>
       </form>
 
-      <div class="auth-divider" aria-hidden="true">
-        <span class="auth-divider-line"></span>
-        <span class="auth-divider-text">หรือ</span>
-        <span class="auth-divider-line"></span>
-      </div>
-
-      <footer class="auth-footer">
-        <p>
-          มีบัญชีอยู่แล้วใช่ไหม?
-          <a class="auth-link" href="#register-heading">เข้าสู่ระบบ</a>
+      <!-- ลิงก์ด้านล่าง -->
+      <footer class="register-footer">
+        <p class="footer-prompt">
+          มีบัญชีอยู่แล้ว?
+          <a class="footer-login-link" href="#register-heading">เข้าสู่ระบบ</a>
         </p>
+        <a class="footer-hub-link" href="../index.html">&larr; กลับหน้ารวมการบ้านรายวัน</a>
       </footer>
     </section>
   </main>
 
-  <!-- JavaScript เล็กน้อยสำหรับปุ่มดูรหัสผ่านและรับค่าฟอร์ม -->
+  <!-- JavaScript ขนาดเล็กสำหรับสลับรหัสผ่าน, สลับธีม และอ่านค่าฟอร์ม -->
   <script src="./js/register.js"></script>
 </body>
 </html>

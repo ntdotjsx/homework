@@ -1,62 +1,96 @@
 /* ==========================================================================
    variables.css
    รวมตัวแปรสี ฟอนต์ ระยะห่าง ขอบมน และเงา ใช้ร่วมกันทุกหน้า
-   โทนสีอ้างอิงแนว EasyDonate (Dark Slate + Electric Blue)
+   โทนสีอ้างอิงจาก https://easydonate.app/register (White Grid + Electric Blue)
    ========================================================================== */
 
 :root {
   /* ฟอนต์หลัก (รองรับภาษาไทย + อังกฤษ) */
-  --font-sans: "Noto Sans Thai", "Inter", system-ui, -apple-system, BlinkMacSystemFont,
-    "Segoe UI", sans-serif;
+  --font-sans: "IBM Plex Sans Thai", "Plus Jakarta Sans", "Noto Sans Thai",
+    system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
-  /* สีพื้นหลัง */
-  --bg-page: #0b0f19;
-  --bg-surface: #111827;
-  --bg-surface-hover: #182235;
-  --bg-input: #0d1322;
-  --bg-badge: rgba(59, 130, 246, 0.14);
-  --bg-success: rgba(16, 185, 129, 0.12);
+  /* สีพื้นหลังและตาราง Grid */
+  --bg-page: #ffffff;
+  --bg-grid-line: rgba(17, 24, 39, 0.045);
+  --bg-surface: #ffffff;
+  --bg-surface-muted: #f8fafc;
+  --bg-pill: #ffffff;
+  --bg-pill-track: #f3f4f6;
+  --bg-badge: rgba(0, 25, 255, 0.08);
+  --bg-success: rgba(16, 185, 129, 0.1);
 
   /* สีเส้นขอบ */
-  --border-subtle: #1f2937;
-  --border-input: #273449;
-  --border-focus: #3b82f6;
-  --border-success: rgba(16, 185, 129, 0.45);
+  --border-subtle: #e5e7eb;
+  --border-hover: #cbd5e1;
+  --border-focus: #0019ff;
+  --border-success: rgba(16, 185, 129, 0.4);
 
   /* สีข้อความ */
-  --text-primary: #f9fafb;
-  --text-secondary: #9ca3af;
-  --text-muted: #6b7280;
-  --text-accent: #60a5fa;
-  --text-success: #34d399;
+  --text-primary: #222222;
+  --text-secondary: #6b7280;
+  --text-muted: #9ca3af;
+  --text-on-brand: #ffffff;
+  --text-success: #059669;
 
-  /* สีหลักของแบรนด์ (Primary Accent) */
-  --brand-primary: #3b82f6;
-  --brand-primary-hover: #2563eb;
-  --brand-primary-active: #1d4ed8;
-  --brand-glow: rgba(59, 130, 246, 0.28);
+  /* สีหลักของแบรนด์ EasyDonate (Electric Royal Blue) */
+  --brand-primary: #0019ff;
+  --brand-primary-hover: #0014d6;
+  --brand-primary-active: #0010b0;
+  --brand-disabled: #808cff;
+  --brand-heart: #ef4444;
+  --brand-glow: rgba(0, 25, 255, 0.2);
+
+  /* สีแถบ Step Progress */
+  --step-active: #262626;
+  --step-inactive: #e5e7eb;
 
   /* ระยะห่าง (Spacing) */
-  --space-1: 0.25rem;  /* 4px */
-  --space-2: 0.5rem;   /* 8px */
-  --space-3: 0.75rem;  /* 12px */
-  --space-4: 1rem;     /* 16px */
-  --space-5: 1.25rem;  /* 20px */
-  --space-6: 1.5rem;   /* 24px */
-  --space-8: 2rem;     /* 32px */
-  --space-10: 2.5rem;  /* 40px */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
 
   /* ความโค้งมน (Border Radius) */
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 18px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
   --radius-full: 9999px;
 
   /* เงา (Shadows) */
-  --shadow-card: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.03);
-  --shadow-focus: 0 0 0 3px rgba(59, 130, 246, 0.25);
+  --shadow-pill: 0 8px 28px rgba(15, 23, 42, 0.09), 0 1px 3px rgba(15, 23, 42, 0.05);
+  --shadow-card: 0 10px 30px rgba(15, 23, 42, 0.06);
+  --shadow-focus: 0 0 0 3px rgba(0, 25, 255, 0.16);
 
   /* ความเร็ว Animation */
   --transition-fast: 160ms ease;
   --transition-normal: 220ms ease;
+}
+
+/* รองรับโหมดมืดเมื่อกดปุ่มสลับธีมด้านขวาบน */
+[data-theme="dark"] {
+  --bg-page: #0f1117;
+  --bg-grid-line: rgba(255, 255, 255, 0.04);
+  --bg-surface: #181b24;
+  --bg-surface-muted: #1f2430;
+  --bg-pill: #181b24;
+  --bg-pill-track: #252a38;
+  --bg-badge: rgba(59, 130, 246, 0.16);
+  --bg-success: rgba(16, 185, 129, 0.14);
+
+  --border-subtle: #2b3142;
+  --border-hover: #3f475e;
+  --text-primary: #f3f4f6;
+  --text-secondary: #9ca3af;
+  --text-muted: #6b7280;
+  --text-success: #34d399;
+
+  --step-active: #f3f4f6;
+  --step-inactive: #2b3142;
+
+  --shadow-pill: 0 10px 30px rgba(0, 0, 0, 0.45);
+  --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.35);
 }
