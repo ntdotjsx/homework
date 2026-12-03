@@ -1,0 +1,447 @@
+/* ==========================================================================
+   register.css
+   สไตล์เฉพาะหน้าสมัครสมาชิก Day 2 (สไตล์อ้างอิง EasyDonate)
+   ตั้งชื่อ class ใหม่ทั้งหมด ไม่มี Tailwind และไม่มี inline style
+   ========================================================================== */
+
+.register-page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-image:
+    radial-gradient(circle at 50% -10%, rgba(59, 130, 246, 0.2), transparent 46%),
+    radial-gradient(circle at 90% 100%, rgba(37, 99, 235, 0.12), transparent 40%);
+}
+
+/* แถบปุ่มกลับหน้ารวมการบ้านด้านบน */
+.top-nav {
+  width: 100%;
+  padding: var(--space-4) var(--space-6);
+}
+
+.back-hub-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 8px 14px;
+  border-radius: var(--radius-full);
+  background-color: rgba(17, 24, 39, 0.78);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: color var(--transition-fast),
+    border-color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.back-hub-link:hover {
+  color: var(--text-primary);
+  border-color: var(--border-input);
+  background-color: var(--bg-surface-hover);
+}
+
+.back-hub-icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* พื้นที่จัดกึ่งกลางการ์ดฟอร์ม */
+.auth-shell {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4) var(--space-4) var(--space-10);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 470px;
+  padding: var(--space-8);
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+}
+
+/* ส่วนหัวแบรนด์ */
+.brand-header {
+  text-align: center;
+  margin-bottom: var(--space-6);
+}
+
+.brand-emblem {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: var(--space-3);
+  border-radius: 14px;
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  color: #ffffff;
+  box-shadow: 0 10px 24px var(--brand-glow);
+}
+
+.brand-emblem svg {
+  width: 24px;
+  height: 24px;
+}
+
+.brand-name {
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text-accent);
+  margin-bottom: var(--space-1);
+}
+
+.auth-heading {
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: var(--space-1);
+}
+
+.auth-subheading {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+/* ตัวฟอร์มหลัก */
+.register-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* ส่วนเลือกประเภทบัญชีด้วย input[type="radio"] */
+.role-fieldset {
+  border: none;
+}
+
+.role-legend {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: var(--space-2);
+}
+
+.role-selector {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
+}
+
+.role-option {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+
+/* ซ่อน radio เดิมไว้แต่ยังรองรับคีย์บอร์ดและ Screen Reader */
+.role-radio {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.role-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  height: 100%;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-input);
+  transition: border-color var(--transition-fast),
+    background-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.role-card:hover {
+  border-color: #3b4c6b;
+}
+
+.role-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.role-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.role-desc {
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+/* วงกลมแสดงสถานะ Radio */
+.role-indicator {
+  width: 16px;
+  height: 16px;
+  border-radius: var(--radius-full);
+  border: 2px solid var(--border-input);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.role-indicator::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background-color: #ffffff;
+  transform: scale(0);
+  transition: transform var(--transition-fast);
+}
+
+/* เมื่อเลือก Radio นั้นอยู่ (:checked) */
+.role-radio:checked + .role-card {
+  border-color: var(--brand-primary);
+  background-color: rgba(59, 130, 246, 0.1);
+  box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.3);
+}
+
+.role-radio:checked + .role-card .role-indicator {
+  border-color: var(--brand-primary);
+  background-color: var(--brand-primary);
+}
+
+.role-radio:checked + .role-card .role-indicator::after {
+  transform: scale(1);
+}
+
+.role-radio:focus-visible + .role-card {
+  box-shadow: var(--shadow-focus);
+}
+
+/* แถวชื่อจริง - นามสกุล 2 คอลัมน์ */
+.name-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
+}
+
+/* กลุ่ม Label + ช่องกรอก */
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.input-label {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.input-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-icon {
+  position: absolute;
+  left: 13px;
+  width: 18px;
+  height: 18px;
+  color: var(--text-muted);
+  pointer-events: none;
+  transition: color var(--transition-fast);
+}
+
+.text-field {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px 0 40px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-input);
+  color: var(--text-primary);
+  font-size: 0.92rem;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.text-field::placeholder {
+  color: var(--text-muted);
+}
+
+.text-field:hover {
+  border-color: #3b4c6b;
+}
+
+.text-field:focus {
+  outline: none;
+  border-color: var(--border-focus);
+  box-shadow: var(--shadow-focus);
+}
+
+.input-box:focus-within .input-icon {
+  color: var(--text-accent);
+}
+
+/* เว้นที่ด้านขวาให้ปุ่มแสดง/ซ่อนรหัสผ่าน */
+.text-field-password {
+  padding-right: 44px;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  transition: color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.password-toggle:hover {
+  color: var(--text-primary);
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.password-toggle:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
+}
+
+.eye-icon {
+  width: 18px;
+  height: 18px;
+}
+
+/* สลับไอคอนตาเปิด / ตาปิดผ่าน class is-visible */
+.eye-icon-hide {
+  display: none;
+}
+
+.password-toggle.is-visible .eye-icon-show {
+  display: none;
+}
+
+.password-toggle.is-visible .eye-icon-hide {
+  display: block;
+}
+
+/* ปุ่มสมัครสมาชิก */
+.submit-button {
+  width: 100%;
+  height: 46px;
+  margin-top: var(--space-2);
+  border-radius: var(--radius-md);
+  background-color: var(--brand-primary);
+  color: #ffffff;
+  font-size: 0.96rem;
+  font-weight: 600;
+  box-shadow: 0 8px 20px var(--brand-glow);
+  transition: background-color var(--transition-fast),
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.submit-button:hover {
+  background-color: var(--brand-primary-hover);
+  transform: translateY(-1px);
+}
+
+.submit-button:active {
+  background-color: var(--brand-primary-active);
+  transform: translateY(0);
+}
+
+.submit-button:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
+}
+
+/* กล่องแสดงผลลัพธ์หลัง Submit */
+.result-banner {
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-success);
+  border: 1px solid var(--border-success);
+  font-size: 0.85rem;
+}
+
+.result-title {
+  font-weight: 600;
+  color: var(--text-success);
+  margin-bottom: 4px;
+}
+
+.result-summary {
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+
+/* เส้นคั่นและลิงก์ด้านล่าง */
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: var(--space-6) 0 var(--space-4);
+}
+
+.auth-divider-line {
+  flex: 1;
+  height: 1px;
+  background-color: var(--border-subtle);
+}
+
+.auth-divider-text {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.auth-footer {
+  text-align: center;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.auth-link {
+  color: var(--text-accent);
+  font-weight: 600;
+  margin-left: 4px;
+  transition: color var(--transition-fast);
+}
+
+.auth-link:hover {
+  color: #93c5fd;
+  text-decoration: underline;
+}
+
+/* รองรับหน้าจอมือถือขนาดเล็ก */
+@media (max-width: 520px) {
+  .top-nav {
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .auth-card {
+    padding: var(--space-6) var(--space-5);
+  }
+
+  .role-selector,
+  .name-row {
+    grid-template-columns: 1fr;
+  }
+}

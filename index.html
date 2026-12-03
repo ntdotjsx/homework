@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>รวมการบ้านรายวัน — Frontend Practice</title>
+
+  <!-- Google Fonts: Noto Sans Thai + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- CSS แยกไฟล์ทั้งหมด -->
+  <link rel="stylesheet" href="./css/variables.css" />
+  <link rel="stylesheet" href="./css/reset.css" />
+  <link rel="stylesheet" href="./css/hub.css" />
+</head>
+<body class="hub-page">
+  <main class="hub-container">
+    <header class="hub-header">
+      <div class="hub-brand-pill">
+        <span class="hub-brand-dot" aria-hidden="true"></span>
+        <span>Frontend Workshop • Daily Homework</span>
+      </div>
+      <h1 class="hub-title">รวมโจทย์การบ้านรายวัน</h1>
+      <p class="hub-subtitle">
+        เลือกวันที่ต้องการเพื่อดูตัวอย่างหน้าเว็บต้นแบบสำหรับฝึก Clone ด้วย HTML &amp; Pure CSS
+      </p>
+    </header>
+
+    <section class="daily-grid" aria-label="รายการการบ้านรายวัน">
+      <!-- Day 1: Coming soon -->
+      <article class="daily-card daily-card-locked" aria-disabled="true">
+        <div>
+          <div class="daily-card-top">
+            <span class="daily-day-tag">Day 01</span>
+            <span class="daily-status daily-status-locked">Coming soon</span>
+          </div>
+          <h2 class="daily-card-title">HTML Structure &amp; Profile Card</h2>
+          <p class="daily-card-desc">
+            พื้นฐานโครงสร้าง HTML และการตกแต่งการ์ดแนะนำตัวด้วย CSS
+          </p>
+        </div>
+        <span class="daily-card-action">ยังไม่เปิดให้เข้าดู</span>
+      </article>
+
+      <!-- Day 2: Active (Register Form) -->
+      <a class="daily-card daily-card-active" href="./day-2/index.html">
+        <div>
+          <div class="daily-card-top">
+            <span class="daily-day-tag">Day 02</span>
+            <span class="daily-status daily-status-active">เปิดใช้งานแล้ว</span>
+          </div>
+          <h2 class="daily-card-title">Register Form (EasyTip)</h2>
+          <p class="daily-card-desc">
+            ฝึกสร้างหน้าสมัครสมาชิกสไตล์ EasyDonate ใช้ Input Radio, First/Last Name, Email และ Password
+          </p>
+        </div>
+        <span class="daily-card-action">
+          <span>เปิดดูโจทย์ Day 2</span>
+          <span aria-hidden="true">&rarr;</span>
+        </span>
+      </a>
+
+      <!-- Day 3: Coming soon -->
+      <article class="daily-card daily-card-locked" aria-disabled="true">
+        <div>
+          <div class="daily-card-top">
+            <span class="daily-day-tag">Day 03</span>
+            <span class="daily-status daily-status-locked">Coming soon</span>
+          </div>
+          <h2 class="daily-card-title">Flexbox &amp; Navigation Bar</h2>
+          <p class="daily-card-desc">
+            ฝึกจัดวาง Layout และแถบเมนูนำทางให้รองรับหน้าจอมือถือ
+          </p>
+        </div>
+        <span class="daily-card-action">ยังไม่เปิดให้เข้าดู</span>
+      </article>
+
+      <!-- Day 4: Coming soon -->
+      <article class="daily-card daily-card-locked" aria-disabled="true">
+        <div>
+          <div class="daily-card-top">
+            <span class="daily-day-tag">Day 04</span>
+            <span class="daily-status daily-status-locked">Coming soon</span>
+          </div>
+          <h2 class="daily-card-title">CSS Grid &amp; Pricing Section</h2>
+          <p class="daily-card-desc">
+            ฝึกจัดตารางแพ็กเกจสินค้าและจัดระยะห่างด้วย CSS Grid
+          </p>
+        </div>
+        <span class="daily-card-action">ยังไม่เปิดให้เข้าดู</span>
+      </article>
+
+      <!-- Day 5: Coming soon -->
+      <article class="daily-card daily-card-locked" aria-disabled="true">
+        <div>
+          <div class="daily-card-top">
+            <span class="daily-day-tag">Day 05</span>
+            <span class="daily-status daily-status-locked">Coming soon</span>
+          </div>
+          <h2 class="daily-card-title">JavaScript Basics &amp; DOM</h2>
+          <p class="daily-card-desc">
+            ต่อยอดจากหน้าฟอร์มด้วย JavaScript เพื่อจัดการ Event และ Validation
+          </p>
+        </div>
+        <span class="daily-card-action">ยังไม่เปิดให้เข้าดู</span>
+      </article>
+    </section>
+
+    <footer class="hub-footer">
+      <p>เตรียมไว้สำหรับการเรียนรู้ HTML, Pure CSS และพื้นฐาน JavaScript</p>
+    </footer>
+  </main>
+</body>
+</html>
